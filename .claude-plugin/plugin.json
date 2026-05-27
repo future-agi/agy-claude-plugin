@@ -1,0 +1,16 @@
+{
+  "name": "agy",
+  "description": "Wraps Google Antigravity (`agy`) CLI so Claude Code can ask Gemini 3 (and its sub-agents) for code reviews, multi-persona analyses, and second opinions without the stdin-piping foot-guns.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Future AGI",
+    "url": "https://github.com/future-agi"
+  },
+  "homepage": "https://github.com/future-agi/agy-claude-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/future-agi/agy-claude-plugin.git"
+  },
+  "keywords": ["antigravity", "agy", "gemini", "code-review", "multi-persona", "claude-code"],
+  "license": "MIT"
+}
