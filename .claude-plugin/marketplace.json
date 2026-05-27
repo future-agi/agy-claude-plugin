@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "future-agi",
+  "version": "0.1.0",
+  "description": "Future AGI's Claude Code plugins. Currently: agy — wrapper for Google Antigravity CLI (Gemini 3.5 Flash).",
+  "owner": {
+    "name": "Future AGI",
+    "url": "https://github.com/future-agi"
+  },
+  "plugins": [
+    {
+      "name": "agy",
+      "description": "Wraps the Antigravity (`agy`, Gemini 3.5 Flash) CLI for second-opinion code reviews, multi-persona analyses, and free-form Q&A from inside Claude Code.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Future AGI",
+        "url": "https://github.com/future-agi"
+      },
+      "source": "./plugins/agy",
+      "category": "review"
+    }
+  ]
+}

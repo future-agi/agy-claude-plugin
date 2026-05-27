@@ -19,14 +19,13 @@ All three go through a single shell wrapper (`scripts/agy-pipe.sh`) that:
 
 ## Install
 
-### From this repo (after it's on GitHub)
-
 ```bash
-# Once the marketplace is hooked up:
-claude plugin install future-agi/agy-claude-plugin
+# Add this repo as a marketplace, then install the agy plugin from it
+claude plugin marketplace add future-agi/agy-claude-plugin
+claude plugin install agy@future-agi
 
-# Or directly from a local clone for development:
-claude plugin install ~/code/agy-claude-plugin
+# For one-off / development use without persistent install:
+claude --plugin-dir /path/to/agy-claude-plugin/plugins/agy
 ```
 
 ### Prerequisites
@@ -56,17 +55,31 @@ claude plugin install $(pwd)
 ## Layout
 
 ```
-agy-claude-plugin/
-├── .claude-plugin/plugin.json    # Plugin metadata
-├── commands/
-│   ├── agy-ask.md                # /agy-ask  — free-form Q&A
-│   ├── agy-review.md             # /agy-review — diff/PR review
-│   └── agy-personas.md           # /agy-personas — multi-persona review
-├── scripts/
-│   └── agy-pipe.sh               # The stdin-piping wrapper with timeouts
+agy-claude-plugin/                   # marketplace repo
+├── .claude-plugin/marketplace.json  # Marketplace manifest (lists agy)
+├── plugins/
+│   └── agy/                         # The actual plugin
+│       ├── .claude-plugin/plugin.json
+│       ├── commands/
+│       │   ├── agy-ask.md           # /agy-ask  — free-form Q&A
+│       │   ├── agy-review.md        # /agy-review — diff/PR review
+│       │   └── agy-personas.md      # /agy-personas — multi-persona review
+│       └── scripts/
+│           └── agy-pipe.sh          # stdin-piping wrapper with timeouts
 ├── README.md
 └── LICENSE
 ```
+
+## Model selection
+
+`scripts/agy-pipe.sh` defaults to **Gemini 3.5 Flash** (newest 3.5-line). Override per session via the `AGY_MODEL` env var:
+
+```bash
+AGY_MODEL='Gemini 3.1 Pro' /agy-review HEAD~1
+AGY_MODEL='Claude Sonnet 4.6' /agy-personas should we ship?
+```
+
+Run `agy` interactively (`agy`) and ask "what models can you route to?" to see what's available on your account.
 
 ## License
 
