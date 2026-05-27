@@ -7,10 +7,7 @@
     "url": "https://github.com/future-agi"
   },
   "homepage": "https://github.com/future-agi/agy-claude-plugin",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/future-agi/agy-claude-plugin.git"
-  },
+  "repository": "https://github.com/future-agi/agy-claude-plugin.git",
   "keywords": ["antigravity", "agy", "gemini", "code-review", "multi-persona", "claude-code"],
   "license": "MIT"
 }
